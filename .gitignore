@@ -1,0 +1,5 @@
+scraper/service_account.json
+scraper/client_secret.json
+scraper/token.pickle
+downloads/
+__pycache__/
