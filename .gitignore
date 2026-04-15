@@ -3,3 +3,6 @@ scraper/client_secret.json
 scraper/token.pickle
 downloads/
 __pycache__/
+.env
+.idea/
+data/all_links.json

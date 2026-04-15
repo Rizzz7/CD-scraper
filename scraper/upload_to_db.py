@@ -1,22 +1,18 @@
-import json
-from supabase import create_client
+import os
+import sys
 
-# 🔐 PASTE YOUR KEYS HERE
-SUPABASE_URL = "https://blphewdkdqxtwzxubdtu.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJscGhld2RrZHF4dHd6eHViZHR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYxNTg4MzksImV4cCI6MjA5MTczNDgzOX0.EQ4OelSd36WIRKOF5wGPur4aUkHuF4Gg5eVLDz3MThc"
 
-supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+def _ensure_repo_root():
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
 
-# LOAD DATA
-with open("data/all_links.json", "r") as f:
-    data = json.load(f)
 
-# INSERT INTO DB
-for item in data:
-    supabase.table("files").insert({
-        "professor": item["professor"],
-        "subject": item["subject"],
-        "link": item["link"]
-    }).execute()
+def main():
+    _ensure_repo_root()
+    from scripts.upload_db import main as upload_db_main
+    upload_db_main()
 
-print("Upload complete")
+
+if __name__ == "__main__":
+    main()
